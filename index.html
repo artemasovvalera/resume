@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valerii Artemasov — Lebenslauf / CV / Резюме</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --text-primary: #1a1a1a;
+  --text-secondary: #4a4a4a;
+  --text-tertiary: #6b6b6b;
+  --text-quaternary: #999;
+  --border: #e0e0e0;
+  --surface-muted: #f7f7f8;
+  --surface: #ffffff;
+  --accent: #2563eb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text-primary: #f0f0f0;
+    --text-secondary: #b0b0b0;
+    --text-tertiary: #888;
+    --text-quaternary: #555;
+    --border: #333;
+    --surface-muted: #1a1a1a;
+    --surface: #0d0d0d;
+    --accent: #60a5fa;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--text-primary);
+  background: var(--surface);
+  line-height: 1.55;
+  font-size: 15px;
+  padding: 32px 16px;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.lang-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 28px;
+  justify-content: flex-end;
+}
+
+.lang-btn {
+  padding: 6px 18px;
+  border: 1px solid var(--border);
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.lang-btn:hover {
+  background: var(--surface-muted);
+  color: var(--text-primary);
+}
+
+.lang-btn.active {
+  background: var(--text-primary);
+  color: var(--surface);
+  border-color: var(--text-primary);
+}
+
+.cv-header {
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cv-name {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.1;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+
+.cv-role {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.cv-tags {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.cv-contact span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cv-contact svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.cv-section {
+  margin-bottom: 28px;
+}
+
+.cv-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid var(--border);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.cv-section-title svg {
+  width: 18px;
+  height: 18px;
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
+.goal-box {
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.goal-box strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.job {
+  margin-bottom: 18px;
+}
+
+.job:last-child {
+  margin-bottom: 0;
+}
+
+.job-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+
+.job-period {
+  font-size: 12px;
+  color: var(--text-quaternary);
+  font-variant-numeric: tabular-nums;
+  min-width: 130px;
+  font-weight: 500;
+}
+
+.job-org {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.job-role {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.job-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  padding-left: 0;
+}
+
+.job-desc ul {
+  margin: 4px 0 0 0;
+  padding-left: 18px;
+}
+
+.job-desc li {
+  margin-bottom: 4px;
+}
+
+.job-desc strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.edu-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.edu-row:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.edu-year {
+  font-size: 12px;
+  color: var(--text-quaternary);
+  font-variant-numeric: tabular-nums;
+  min-width: 50px;
+  font-weight: 500;
+}
+
+.edu-school {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.edu-detail {
+  font-size: 13px;
+  color: var(--text-secondary);
+  width: 100%;
+  padding-left: 62px;
+  line-height: 1.5;
+}
+
+.project {
+  margin-bottom: 14px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+}
+
+.project-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.project-meta {
+  font-size: 11px;
+  color: var(--text-quaternary);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.project-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.project-links {
+  margin-top: 8px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.project-links a {
+  font-size: 12px;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s;
+}
+
+.project-links a:hover {
+  border-bottom-color: var(--accent);
+}
+
+.skill-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skill-chip {
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: transparent;
+  transition: all 0.15s;
+}
+
+.skill-chip.highlight {
+  background: var(--text-primary);
+  color: var(--surface);
+  border-color: var(--text-primary);
+  font-weight: 500;
+}
+
+.lang-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.lang-row:last-child {
+  border-bottom: none;
+}
+
+.lang-name {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.lang-level {
+  color: var(--text-secondary);
+}
+
+.meta-list {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+.meta-list strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media print {
+  body {
+    padding: 0;
+    background: white;
+    color: black;
+  }
+  .lang-bar {
+    display: none !important;
+  }
+  .cv-section {
+    page-break-inside: avoid;
+  }
+  .job {
+    page-break-inside: avoid;
+  }
+  .project {
+    page-break-inside: avoid;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+  }
+  .goal-box {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+  }
+}
+
+@media (max-width: 520px) {
+  .cv-name { font-size: 24px; }
+  .job-period { min-width: auto; width: 100%; margin-bottom: 2px; }
+  .edu-detail { padding-left: 0; }
+  .edu-year { width: 100%; margin-bottom: 2px; }
+  body { padding: 20px 12px; }
+}
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<div class="container">
+  <div class="lang-bar">
+    <button class="lang-btn active" data-lang="ru" onclick="setLang('ru')">RU</button>
+    <button class="lang-btn" data-lang="de" onclick="setLang('de')">DE</button>
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+  </div>
+
+  <div class="cv-header">
+    <div data-lang="ru"><h1 class="cv-name">Валерий Валерьевич Артемасов</h1><p class="cv-role">Доцент | к.т.н. | Инженер-исследователь</p><p class="cv-tags">Возобновляемая энергетика · Солнечная энергетика · Машиностроение · Электротехника · Прикладная информатика</p></div>
+    <div data-lang="de" class="hidden"><h1 class="cv-name">Valerii Valerievitch Artemasov</h1><p class="cv-role">Dozent | Kandidat der Technischen Wissenschaften (k.t.n.) | Forschungsingenieur</p><p class="cv-tags">Erneuerbare Energien · Solarenergie · Maschinenbau · Elektrotechnik · Angewandte Informatik</p></div>
+    <div data-lang="en" class="hidden"><h1 class="cv-name">Valerii Valerievitch Artemasov</h1><p class="cv-role">Associate Professor | PhD in Technical Sciences | Research Engineer</p><p class="cv-tags">Renewable Energy · Solar Energy · Mechanical Engineering · Electrical Engineering · Applied Computer Science</p></div>
+
+    <div class="cv-contact">
+      <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg> Wennenberg, NRW, Deutschland</span>
+      <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg> memorial142@mail.ru</span>
+      <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg> Telegram: @Svyatoslavkaal</span>
+    </div>
+  </div>
+
+  <div class="cv-section">
+    <div class="cv-section-title"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span data-lang="ru">Целевая позиция</span><span data-lang="de" class="hidden">Berufliches Ziel</span><span data-lang="en" class="hidden">Career Objective</span></div>
+    <div class="goal-box">
+      <span data-lang="ru">Ищу позицию <strong>научного сотрудника</strong>, <strong>инженера-исследователя</strong> или <strong>доцента</strong> в области возобновляемой энергетики, солнечных технологий, электротехники и машиностроения. Готов рассмотреть инженерно-исследовательские и педагогические позиции — включая старт на уровне техникумов, Berufskollegs и небольших вузов. Открыт к R&D-партнёрствам в зелёной энергетике.</span>
+      <span data-lang="de" class="hidden">Ich suche eine Position als <strong>Wissenschaftlicher Mitarbeiter</strong>, <strong>Forschungsingenieur</strong> oder <strong>Dozent</strong> im Bereich erneuerbare Energien, Solartechnik, Elektrotechnik und Maschinenbau. Bereit, Positionen auf Einstiegsniveau an Fachhochschulen, Berufskollegs und kleineren Hochschulen zu besetzen. Offen für R&D-Partnerschaften in der grünen Energie.</span>
+      <span data-lang="en" class="hidden">Seeking a position as <strong>Research Scientist</strong>, <strong>Research Engineer</strong> or <strong>Associate Professor</strong> in renewable energy, solar technology, electrical engineering and mechanical engineering. Open to entry-level academic positions at technical colleges and smaller universities. Open to R&D partnerships in green energy.</span>
+    </div>
+  </div>
+
+  <div class="cv-section">
+    <div class="cv-section-title"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg><span data-lang="ru">Опыт работы</span><span data-lang="de" class="hidden">Berufserfahrung</span><span data-lang="en" class="hidden">Work Experience</span></div>
+
+    <div class="job">
+      <div class="job-header"><span class="job-period">01.2020 – 01.2026</span><span class="job-org" data-lang="ru">Самостоятельная R&D-деятельность</span><span class="job-org" data-lang="de" class="hidden">Selbstständige R&D-Tätigkeit</span><span class="job-org" data-lang="en" class="hidden">Independent R&D Activity</span></div>
+      <div class="job-desc" data-lang="ru"><ul><li><strong>Green Energy R&D:</strong> разработка и патентование универсальной клипсовой плоской отражающей системы для солнечных панелей; математическое моделирование распределения светового потока; системы трекинга; БПЛА для обслуживания ФЭС.</li><li>Автор 16+ научных публикаций, 6 патентов, 1 ноу-хау. Доклады на международных конференциях.</li></ul></div>
+      <div class="job-desc hidden" data-lang="de"><ul><li><strong>Green Energy R&D:</strong> Entwicklung und Patentierung eines universellen clip-on Flachreflektors für Solarmodule; mathematische Modellierung der Lichtflussverteilung; Tracking-Systeme; Drohnen für PV-Wartung.</li><li>Autor von 16+ Publikationen, 6 Patenten, 1 Know-how. Vorträge auf internationalen Konferenzen.</li></ul></div>
+      <div class="job-desc hidden" data-lang="en"><ul><li><strong>Green Energy R&D:</strong> development and patenting of a universal clip-on flat reflector for solar panels; mathematical modeling of light flux distribution; tracking systems; drones for PV maintenance.</li><li>Author of 16+ publications, 6 patents, 1 know-how. Presentations at international conferences.</li></ul></div>
+    </div>
+
+    <div class="job">
+      <div class="job-header"><span class="job-period">10.2014 – 01.2026</span><span class="job-org">KuzGTU (Kuzbass State Technical University)</span><span class="job-role" data-lang="ru">— Доцент кафедры «Электроснабжение горных и промышленных предприятий»</span><span class="job-role" data-lang="de" class="hidden">— Dozent, Lehrstuhl Elektroversorgung</span><span class="job-role" data-lang="en" class="hidden">— Associate Professor, Dept. of Power Supply</span></div>
+      <div class="job-desc" data-lang="ru"><ul><li>Преподавание: <strong>зелёная энергетика</strong>, нетрадиционные и возобновляемые источники энергии, <strong>солнечная энергетика</strong>, электротехника, прикладное компьютерное моделирование, эксплуатация электрооборудования, инвестиционное проектирование, экономика.</li><li>Руководство курсовым и дипломным проектированием. 16+ публикаций, 6 патентов, 1 ноу-хау.</li></ul></div>
+      <div class="job-desc hidden" data-lang="de"><ul><li>Lehre: <strong>grüne Energie</strong>, erneuerbare Energien, <strong>Solarenergie</strong>, Elektrotechnik, angewandtes Computermodellieren, Investitionsplanung, Wirtschaft.</li><li>Betreuung von Kurs- und Diplomarbeiten. 16+ Publikationen, 6 Patente, 1 Know-how.</li></ul></div>
+      <div class="job-desc hidden" data-lang="en"><ul><li>Teaching: <strong>green energy</strong>, renewable energy sources, <strong>solar energy</strong>, electrical engineering, applied computer modeling, investment design, economics.</li><li>Supervision of course and diploma projects. 16+ publications, 6 patents, 1 know-how.</li></ul></div>
+    </div>
+
+    <div class="job">
+      <div class="job-header"><span class="job-period">11.2010 – 06.2015</span><span class="job-org">ООО «РОКС»</span><span class="job-role" data-lang="ru">— Генеральный директор</span><span class="job-role" data-lang="de" class="hidden">— Geschäftsführer</span><span class="job-role" data-lang="en" class="hidden">— CEO</span></div>
+      <div class="job-desc" data-lang="ru">Стратегическое руководство компанией в сфере промышленного машиностроения. Развитие коммерческих направлений, управление проектами.</div>
+      <div class="job-desc hidden" data-lang="de">Strategische Unternehmensführung im industriellen Maschinenbau. Geschäftsentwicklung, Projektmanagement.</div>
+      <div class="job-desc hidden" data-lang="en">Strategic management in industrial mechanical engineering. Business development, project management.</div>
+    </div>
+
+    <div class="job">
+      <div class="job-header"><span class="job-period">08.2008 – 03.2010</span><span class="job-org">АО «Военно-мемориальная компания»</span><span class="job-role" data-lang="ru">— Директор по Сибири и Дальнему Востоку</span><span class="job-role" data-lang="de" class="hidden">— Regionaldirektor Sibirien & Ferner Osten</span><span class="job-role" data-lang="en" class="hidden">— Regional Director, Siberia & Far East</span></div>
+      <div class="job-desc" data-lang="ru">Управление региональным представительством, развитие дилерской сети, контроль производственных и коммерческих планов.</div>
+      <div class="job-desc hidden" data-lang="de">Regionalleitung, Händlernetzentwicklung, Kontrolle von Produktions- und Geschäftsplänen.</div>
+      <div class="job-desc hidden" data-lang="en">Regional office management, dealer network development, production and business plan oversight.</div>
+    </div>
+
+    <div class="job">
+      <div class="job-header"><span class="job-period">06.2006 – 12.2007</span><span class="job-org">ООО «Контракт Плюс»</span><span class="job-role" data-lang="ru">— Коммерческий директор</span><span class="job-role" data-lang="de" class="hidden">— Kommerzieller Direktor</span><span class="job-role" data-lang="en" class="hidden">— Commercial Director</span></div>
+      <div class="job-desc" data-lang="ru">Управление коммерческой деятельностью: закупки, продажи, договорная работа. Развитие клиентской базы.</div>
+      <div class="job-desc hidden" data-lang="de">Leitung der Geschäftstätigkeit: Einkauf, Vertrieb, Vertragsmanagement. Kundenbasisentwicklung.</div>
+      <div class="job-desc hidden" data-lang="en">Commercial operations management: procurement, sales, contract management. Client base development.</div>
+    </div>
+
+    <div class="job">
+      <div class="job-header"><span class="job-period">05.2005 – 04.2006</span><span class="job-org">ООО «Т.Б.М.-Сибирь»</span><span class="job-role" data-lang="ru">— Менеджер по территории</span><span class="job-role" data-lang="de" class="hidden">— Territorialmanager</span><span class="job-role" data-lang="en" class="hidden">— Territory Manager</span></div>
+      <div class="job-desc" data-lang="ru">Территориальное развитие продаж, работа с ключевыми клиентами в Кемеровской области и Сибири.</div>
+      <div class="job-desc hidden" data-lang="de">Territoriale Vertriebsentwicklung, Key-Account-Management in Kemerowo und Sibirien.</div>
+      <div class="job-desc hidden" data-lang="en">Territorial sales development, key account management in Kemerovo region and Siberia.</div>
+    </div>
+
+    <div class="job">
+      <div class="job-header"><span class="job-period">09.2000 – 01.2007</span><span class="job-org">КемТИПП (Kemerovo Institute of Food Industry)</span><span class="job-role" data-lang="ru">— Ассистент / Преподаватель / Аспирант</span><span class="job-role" data-lang="de" class="hidden">— Assistent / Dozent / Doktorand</span><span class="job-role" data-lang="en" class="hidden">— Assistant / Lecturer / PhD Candidate</span></div>
+      <div class="job-desc" data-lang="ru">Педагогическая деятельность, подготовка и защита кандидатской диссертации (2004). Совмещение с коммерческой практикой.</div>
+      <div class="job-desc hidden" data-lang="de">Lehrtätigkeit, Vorbereitung und Verteidigung der Dissertation (2004). Parallele kommerzielle Tätigkeit.</div>
+      <div class="job-desc hidden" data-lang="en">Teaching, preparation and defense of PhD thesis (2004). Parallel commercial activity.</div>
+    </div>
+
+    <div class="job">
+      <div class="job-header"><span class="job-period">01.1998 – 04.2000</span><span class="job-org" data-lang="ru">МП «Рудничное управление ЖКХ»</span><span class="job-org" data-lang="de" class="hidden">Municipalunternehmen RUDU GKH</span><span class="job-org" data-lang="en" class="hidden">Municipal Enterprise RUDU Housing</span><span class="job-role" data-lang="ru">— Инженер-электрик</span><span class="job-role" data-lang="de" class="hidden">— Elektroingenieur</span><span class="job-role" data-lang="en" class="hidden">— Electrical Engineer</span></div>
+      <div class="job-desc" data-lang="ru">Эксплуатация, ремонт и обслуживание электрооборудования промышленных объектов.</div>
+      <div class="job-desc hidden" data-lang="de">Betrieb, Reparatur und Wartung von Elektroanlagen industrieller Objekte.</div>
+      <div class="job-desc hidden" data-lang="en">Operation, repair and maintenance of electrical equipment at industrial facilities.</div>
+    </div>
+  </div>
+
+  <div class="cv-section">
+    <div class="cv-section-title"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg><span data-lang="ru">Образование</span><span data-lang="de" class="hidden">Akademische Ausbildung</span><span data-lang="en" class="hidden">Education</span></div>
+
+    <div class="edu-row">
+      <span class="edu-year">2004</span>
+      <span class="edu-school" data-lang="ru">КемТИПП — Кандидат технических наук (к.т.н.)</span>
+      <span class="edu-school hidden" data-lang="de">KemTIP — Kandidat der Technischen Wissenschaften</span>
+      <span class="edu-school hidden" data-lang="en">KemTIP — PhD in Technical Sciences</span>
+      <span class="edu-detail" data-lang="ru">Диссертация: «Интенсификация процессов гомогенизации и диспергирования в роторно-пульсационных аппаратах» · Anerkennung в процессе</span>
+      <span class="edu-detail hidden" data-lang="de">Dissertation: Intensivierung von Homogenisierungs- und Dispergierungsprozessen in rotatorisch-pulsierenden Apparaten · Anerkennung in Vorbereitung</span>
+      <span class="edu-detail hidden" data-lang="en">Thesis: Intensification of homogenization and dispersion processes in rotary-pulsation apparatus · Anerkennung in progress</span>
+    </div>
+
+    <div class="edu-row">
+      <span class="edu-year">2002</span>
+      <span class="edu-school" data-lang="ru">КемТИПП — Магистр техники и технологий</span>
+      <span class="edu-school hidden" data-lang="de">KemTIP — Magister der Technik und Technologie</span>
+      <span class="edu-school hidden" data-lang="en">KemTIP — Master of Engineering and Technology</span>
+      <span class="edu-detail" data-lang="ru">Технологические машины и оборудование · Процессы и аппараты пищевых производств · Магистерская диссертация с отличием</span>
+      <span class="edu-detail hidden" data-lang="de">Technologische Maschinen und Ausrüstungen · Betriebsvorgänge in der Lebensmittelindustrie · Magisterarbeit mit Auszeichnung</span>
+      <span class="edu-detail hidden" data-lang="en">Technological Machines and Equipment · Food Industry Processes and Apparatus · Master's thesis with honors</span>
+    </div>
+
+    <div class="edu-row">
+      <span class="edu-year">2000</span>
+      <span class="edu-school" data-lang="ru">КемТИПП — Бакалавр техники и технологий</span>
+      <span class="edu-school hidden" data-lang="de">KemTIP — Bakkalaureus der Technik und Technologie</span>
+      <span class="edu-school hidden" data-lang="en">KemTIP — Bachelor of Engineering and Technology</span>
+      <span class="edu-detail" data-lang="ru">Технологические машины и оборудование · Дипломная работа с отличием</span>
+      <span class="edu-detail hidden" data-lang="de">Technologische Maschinen und Ausrüstungen · Diplomarbeit mit Auszeichnung</span>
+      <span class="edu-detail hidden" data-lang="en">Technological Machines and Equipment · Bachelor's thesis with honors</span>
+    </div>
+  </div>
+
+  <div class="cv-section">
+    <div class="cv-section-title"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14.5c0 .55-.45 1-1 1h-4c-.55 0-1-.45-1-1v-3H8c-.55 0-1-.45-1-1V8c0-.55.45-1 1-1h5c.55 0 1 .45 1 1v3h1c.55 0 1 .45 1 1v3.5z"/></svg><span data-lang="ru">Собственные проекты</span><span data-lang="de" class="hidden">Eigene Projekte</span><span data-lang="en" class="hidden">Own Projects</span></div>
+
+    <div class="project">
+      <div class="project-title">«Я Сам!» — <span data-lang="ru">гиперлокальная платформа аудиогидов</span><span data-lang="de" class="hidden">hyperlokale Audioguide-Plattform</span><span data-lang="en" class="hidden">hyperlocal audio guide platform</span></div>
+      <div class="project-meta" data-lang="ru">Волонтёрский, некоммерческий проект · 2020 – наст. время</div>
+      <div class="project-meta hidden" data-lang="de">Ehrenamtliches, nicht-kommerzielles Projekt · 2020 – heute</div>
+      <div class="project-meta hidden" data-lang="en">Volunteer, non-commercial project · 2020 – present</div>
+      <div class="project-desc" data-lang="ru">Мобильное приложение (Android, iOS, Web) с 40+ авторскими пешими маршрутами по Кемерово. Аутентичные истории, голосовое повествование, геолокация. Масштабирование в Новосибирск, Новокузнецк. Программирование, UI/UX-дизайн, мультимедиа — всё выполняется самостоятельно с применением ИИ и машинного обучения.</div>
+      <div class="project-desc hidden" data-lang="de">Mobile App (Android, iOS, Web) mit 40+ authentischen Fußgängerrouten in Kemerowo. Authentische Geschichten, Sprachnarration, Geolokalisierung. Skalierung nach Nowosibirsk, Nowokusnezk. Programmierung, UI/UX-Design, Multimedia — alles eigenständig mit KI und Machine Learning.</div>
+      <div class="project-desc hidden" data-lang="en">Mobile app (Android, iOS, Web) with 40+ authentic walking routes in Kemerovo. Authentic stories, voice narration, geolocation. Scaling to Novosibirsk, Novokuznetsk. Programming, UI/UX design, multimedia — all done independently using AI and machine learning.</div>
+      <div class="project-links">
+        <a href="https://rustore.ru/catalog/app/com.yasam.app" target="_blank">RuStore</a>
+        <a href="https://artemasovvalera.github.io/y_s/" target="_blank">Web</a>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-title">Green Energy R&D — <span data-lang="ru">патентованные разработки в солнечной энергетике</span><span data-lang="de" class="hidden">patentierte Entwicklungen in der Solarenergie</span><span data-lang="en" class="hidden">patented developments in solar energy</span></div>
+      <div class="project-meta">2020 – 01.2026</div>
+      <div class="project-desc" data-lang="ru">Универсальная клипсовая плоская отражающая система для солнечных панелей; математическое моделирование распределения светового потока; системы трекинга; БПЛА-инспекция ФЭС. Активный исследовательский конвейер, подготовка к коммерциализации.</div>
+      <div class="project-desc hidden" data-lang="de">Universeller clip-on Flachreflektor für Solarmodule; mathematische Modellierung der Lichtflussverteilung; Tracking-Systeme; Drohneninspektion von PV-Anlagen. Aktive Forschungspipeline, Vorbereitung auf Kommerzialisierung.</div>
+      <div class="project-desc hidden" data-lang="en">Universal clip-on flat reflector for solar panels; mathematical modeling of light flux distribution; tracking systems; drone inspection of PV plants. Active research pipeline, preparation for commercialization.</div>
+    </div>
+  </div>
+
+  <div class="cv-section">
+    <div class="cv-section-title"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14.5c0 .55-.45 1-1 1h-4c-.55 0-1-.45-1-1v-3H8c-.55 0-1-.45-1-1V8c0-.55.45-1 1-1h5c.55 0 1 .45 1 1v3h1c.55 0 1 .45 1 1v3.5z"/></svg><span data-lang="ru">Научная деятельность</span><span data-lang="de" class="hidden">Forschung & Publikationen</span><span data-lang="en" class="hidden">Research & Publications</span></div>
+    <div class="meta-list" data-lang="ru"><strong>Патенты:</strong> 6+ патентов на изобретения в области машиностроения, интенсификации технологических процессов и возобновляемой энергетики (патенты РФ, ноу-хау).<br><strong>Публикации:</strong> 16+ научных статей в рецензируемых российских и международных изданиях.<br><strong>Конференции:</strong> выступления с докладами на международных и всероссийских научно-практических конференциях.<br><strong>Рекомендации:</strong> имеются положительные рекомендательные письма от профессоров г. Кемерово.</div>
+    <div class="meta-list hidden" data-lang="de"><strong>Patente:</strong> 6+ Erfindungspatente im Maschinenbau, Prozessintensivierung und erneuerbare Energien (russische Patente, Know-how).<br><strong>Publikationen:</strong> 16+ wissenschaftliche Artikel in begutachteten russischen und internationalen Zeitschriften.<br><strong>Konferenzen:</strong> Vorträge auf internationalen und russlandweiten wissenschaftlich-praktischen Konferenzen.<br><strong>Empfehlungen:</strong> Positive Empfehlungsschreiben von Professoren aus Kemerowo vorhanden.</div>
+    <div class="meta-list hidden" data-lang="en"><strong>Patents:</strong> 6+ invention patents in mechanical engineering, process intensification and renewable energy (Russian patents, know-how).<br><strong>Publications:</strong> 16+ scientific articles in peer-reviewed Russian and international journals.<br><strong>Conferences:</strong> presentations at international and all-Russian scientific-practical conferences.<br><strong>References:</strong> positive recommendation letters from professors of Kemerovo available.</div>
+  </div>
+
+  <div class="cv-section">
+    <div class="cv-section-title"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L3.16 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.58 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg><span data-lang="ru">Профессиональные навыки</span><span data-lang="de" class="hidden">Fachliche Kompetenzen</span><span data-lang="en" class="hidden">Professional Skills</span></div>
+    <div class="skill-grid" data-lang="ru">
+      <span class="skill-chip highlight">Зелёная энергетика</span><span class="skill-chip highlight">Солнечная энергетика</span><span class="skill-chip highlight">Возобновляемые источники</span><span class="skill-chip">Электротехника</span><span class="skill-chip">Машиностроение</span><span class="skill-chip">Конструирование</span><span class="skill-chip">Математическое моделирование</span><span class="skill-chip">Прикладная информатика</span><span class="skill-chip">Автоматизация</span><span class="skill-chip">AutoCAD</span><span class="skill-chip">SolidWorks</span><span class="skill-chip">КОМПАС-3D</span><span class="skill-chip">MATLAB</span><span class="skill-chip">LabVIEW</span><span class="skill-chip">Python</span><span class="skill-chip">C++</span><span class="skill-chip">Программирование</span><span class="skill-chip">UI/UX-дизайн</span><span class="skill-chip">ИИ / Машинное обучение</span><span class="skill-chip">Product management</span><span class="skill-chip">Преподавание</span><span class="skill-chip">Научное руководство</span>
+    </div>
+    <div class="skill-grid hidden" data-lang="de">
+      <span class="skill-chip highlight">Grüne Energie</span><span class="skill-chip highlight">Solarenergie</span><span class="skill-chip highlight">Erneuerbare Energien</span><span class="skill-chip">Elektrotechnik</span><span class="skill-chip">Maschinenbau</span><span class="skill-chip">Konstruktion</span><span class="skill-chip">Mathematische Modellierung</span><span class="skill-chip">Angewandte Informatik</span><span class="skill-chip">Automatisierung</span><span class="skill-chip">AutoCAD</span><span class="skill-chip">SolidWorks</span><span class="skill-chip">KOMPAS-3D</span><span class="skill-chip">MATLAB</span><span class="skill-chip">LabVIEW</span><span class="skill-chip">Python</span><span class="skill-chip">C++</span><span class="skill-chip">Programmierung</span><span class="skill-chip">UI/UX-Design</span><span class="skill-chip">KI / Machine Learning</span><span class="skill-chip">Product Management</span><span class="skill-chip">Lehre</span><span class="skill-chip">Wissenschaftliche Betreuung</span>
+    </div>
+    <div class="skill-grid hidden" data-lang="en">
+      <span class="skill-chip highlight">Green Energy</span><span class="skill-chip highlight">Solar Energy</span><span class="skill-chip highlight">Renewable Energy</span><span class="skill-chip">Electrical Engineering</span><span class="skill-chip">Mechanical Engineering</span><span class="skill-chip">Design Engineering</span><span class="skill-chip">Mathematical Modeling</span><span class="skill-chip">Applied Computer Science</span><span class="skill-chip">Automation</span><span class="skill-chip">AutoCAD</span><span class="skill-chip">SolidWorks</span><span class="skill-chip">KOMPAS-3D</span><span class="skill-chip">MATLAB</span><span class="skill-chip">LabVIEW</span><span class="skill-chip">Python</span><span class="skill-chip">C++</span><span class="skill-chip">Programming</span><span class="skill-chip">UI/UX Design</span><span class="skill-chip">AI / Machine Learning</span><span class="skill-chip">Product Management</span><span class="skill-chip">Teaching</span><span class="skill-chip">Research Supervision</span>
+    </div>
+  </div>
+
+  <div class="cv-section">
+    <div class="cv-section-title"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.91-4.33-3.56zm2.95-8H5.08c.96-1.65 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg><span data-lang="ru">Языки</span><span data-lang="de" class="hidden">Sprachkenntnisse</span><span data-lang="en" class="hidden">Languages</span></div>
+    <div class="lang-row"><span class="lang-name">Русский / Russisch / Russian</span><span class="lang-level" data-lang="ru">Родной (C2)</span><span class="lang-level hidden" data-lang="de">Muttersprache (C2)</span><span class="lang-level hidden" data-lang="en">Native (C2)</span></div>
+    <div class="lang-row"><span class="lang-name">Немецкий / Deutsch / German</span><span class="lang-level" data-lang="ru">B2 — активно совершенствую</span><span class="lang-level hidden" data-lang="de">B2 — aktiv ausbauend</span><span class="lang-level hidden" data-lang="en">B2 — actively improving</span></div>
+    <div class="lang-row"><span class="lang-name">Английский / Englisch / English</span><span class="lang-level" data-lang="ru">A1 — базовый</span><span class="lang-level hidden" data-lang="de">A1 — Grundkenntnisse</span><span class="lang-level hidden" data-lang="en">A1 — basic</span></div>
+    <div class="lang-row"><span class="lang-name">Французский / Französisch / French</span><span class="lang-level" data-lang="ru">A1 — базовый</span><span class="lang-level hidden" data-lang="de">A1 — Grundkenntnisse</span><span class="lang-level hidden" data-lang="en">A1 — basic</span></div>
+  </div>
+
+  <div class="cv-section">
+    <div class="cv-section-title"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg><span data-lang="ru">Дополнительно</span><span data-lang="de" class="hidden">Sonstiges</span><span data-lang="en" class="hidden">Additional Info</span></div>
+    <div class="meta-list" data-lang="ru"><strong>Гражданство:</strong> Германия.<br><strong>Anerkennung:</strong> подготовка документов для признания иностранной квалификации (дипломы с заверенным немецким переводом имеются).<br><strong>Мобильность:</strong> готов к релокации в пределах Германии и ЕС.<br><strong>Личные качества:</strong> системное мышление, междисциплинарный подход, гибкость, способность объяснять сложное простым языком, практический опыт внедрения разработок от идеи до продукта.</div>
+    <div class="meta-list hidden" data-lang="de"><strong>Staatsangehörigkeit:</strong> Deutschland.<br><strong>Anerkennung:</strong> Vorbereitung der Unterlagen zur Anerkennung ausländischer Qualifikationen (beglaubigte deutsche Übersetzungen vorhanden).<br><strong>Mobilität:</strong> Umzugsbereit innerhalb Deutschlands und der EU.<br><strong>Persönliche Stärken:</strong> systematisches Denken, interdisziplinärer Ansatz, Flexibilität, Fähigkeit Komplexes verständlich zu erklären, praktische Erfahrung in der Umsetzung von Idee bis Produkt.</div>
+    <div class="meta-list hidden" data-lang="en"><strong>Citizenship:</strong> Germany.<br><strong>Anerkennung:</strong> preparing documents for recognition of foreign qualifications (certified German translations available).<br><strong>Mobility:</strong> ready to relocate within Germany and the EU.<br><strong>Personal strengths:</strong> systems thinking, interdisciplinary approach, flexibility, ability to explain complex things in simple terms, practical experience in bringing ideas to products.</div>
+  </div>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-btn').forEach(function(b) {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  document.querySelectorAll('[data-lang]').forEach(function(el) {
+    if (el.classList.contains('lang-btn')) return;
+    el.classList.toggle('hidden', el.dataset.lang !== lang);
+  });
+  try { localStorage.setItem('cvLang', lang); } catch(e) {}
+}
+(function(){
+  var saved = 'ru';
+  try { saved = localStorage.getItem('cvLang') || 'ru'; } catch(e) {}
+  setLang(saved);
+})();
+</script>
+
+</body>
+</html>
